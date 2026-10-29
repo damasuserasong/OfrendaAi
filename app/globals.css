@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --night: #1b1033;
+  --night-deep: #120a24;
+  --marigold: #f5a623;
+  --magenta: #c2185b;
+  --candle: #ffd27f;
+  --paper: #f4ead8;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-night-deep: var(--night-deep);
+  --color-marigold: var(--marigold);
+  --color-magenta: var(--magenta);
+  --color-candle: var(--candle);
+  --color-paper: var(--paper);
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 0%, #2c1856 0%, var(--night) 45%, var(--night-deep) 100%) fixed;
+  color: var(--paper);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--candle);
+  outline-offset: 3px;
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 1; }
+  25% { transform: scale(1.06, 0.94) translateY(1px); opacity: 0.9; }
+  50% { transform: scale(0.95, 1.08) translateY(-1px); opacity: 1; }
+  75% { transform: scale(1.04, 0.97) translateY(0); opacity: 0.85; }
+}
+
+@keyframes drift {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translate3d(40px, 105vh, 0) rotate(360deg); opacity: 0; }
+}
+
+.flame {
+  animation: flicker 1.8s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.petal {
+  position: fixed;
+  top: 0;
+  width: 10px;
+  height: 14px;
+  border-radius: 60% 40% 60% 40%;
+  background: var(--marigold);
+  pointer-events: none;
+  animation: drift linear infinite;
+  z-index: 0;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.drawer {
+  animation: slide-in 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame,
+  .drawer {
+    animation: none;
+  }
+  .petal {
+    display: none;
+  }
+}
