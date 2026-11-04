@@ -1,0 +1,73 @@
+{
+  "people": [
+    {
+      "id": "demo-person-1",
+      "name": "Abuela Rosa",
+      "relation": "Grandmother",
+      "years": "1938–2020",
+      "offerings": ["Pan de muerto", "Oaxaca chocolate", "Copal incense"]
+    },
+    {
+      "id": "demo-person-2",
+      "name": "Tío Manuel",
+      "relation": "Uncle",
+      "years": "1945–2018",
+      "offerings": ["Guitar strings", "Sweet bread", "Black coffee"]
+    },
+    {
+      "id": "demo-person-3",
+      "name": "Abuelo Mateo",
+      "relation": "Grandfather",
+      "years": "1932–2015",
+      "offerings": ["Handmade leather pouch", "Spiced tea", "Marigolds"]
+    }
+  ],
+  "memories": [
+    {
+      "id": "demo-memory-1",
+      "person_id": "demo-person-1",
+      "title": "Sunday Tamales on Calle de la Cruz",
+      "status": "ready",
+      "language": "en",
+      "audio_path": "audio/demo_abuela_rosa.wav",
+      "transcript": [
+        {
+          "start": 0.0,
+          "end": 4.2,
+          "text": "My grandmother Rosa was born in Oaxaca in the valley."
+        },
+        {
+          "start": 4.2,
+          "end": 9.5,
+          "text": "Every Sunday morning at sunrise, she made fresh tamales for everyone on our street."
+        },
+        {
+          "start": 9.5,
+          "end": 14.8,
+          "text": "She always said the secret was patience and fresh ground corn from the morning market."
+        }
+      ],
+      "keepsake": {
+        "title": "Sunday Tamales on Calle de la Cruz",
+        "summary": "Rosa was born in the Oaxaca valley and prepared tamales every Sunday at sunrise for her street with fresh market corn.",
+        "highlights": [
+          {
+            "label": "Morning Tradition",
+            "quote": "Every Sunday morning at sunrise, she made fresh tamales for everyone on our street.",
+            "segmentIndex": 1,
+            "start": 4.2
+          },
+          {
+            "label": "The Secret",
+            "quote": "the secret was patience and fresh ground corn from the morning market.",
+            "segmentIndex": 2,
+            "start": 9.5
+          }
+        ],
+        "people": ["Rosa"],
+        "places": ["Oaxaca"],
+        "dates": ["Sunday morning"]
+      }
+    }
+  ]
+}

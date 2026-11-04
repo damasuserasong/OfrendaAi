@@ -8,6 +8,7 @@
     "start": "next start -H 127.0.0.1",
     "lint": "eslint",
     "pipeline": "tsx scripts/pipeline-cli.ts",
+    "seed": "tsx scripts/seed-demo.ts",
     "check:validation": "tsx scripts/check-validation.ts",
     "check:external": "node scripts/check-no-external.mjs"
   },

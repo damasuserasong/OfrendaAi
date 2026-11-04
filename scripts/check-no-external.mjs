@@ -14,7 +14,7 @@ const ignoredHosts = new Set([
   "example.com",
   "schema.org",
 ]);
-const pattern = /https?:\/\/([a-z0-9.-]+)/gi;
+const pattern = /https?:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)+)/gi;
 const textExt = new Set([".js", ".css", ".html", ".json", ".txt", ".map", ".rsc"]);
 const scanned = [path.join(root, "static"), path.join(root, "server", "app")];
 
