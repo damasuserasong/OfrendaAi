@@ -1,0 +1,6 @@
+FROM C:\Users\Sankuba Damasus\.ollama\models\blobs\sha256-6dd7ac24fe13a238898e16e253ebc7a72fa27fb83f2658c2f6c241df3af5937d
+TEMPLATE "{{ .Prompt }}"
+PARAMETER temperature 0.2
+PARAMETER top_k 40
+PARAMETER top_p 0.9
+PARAMETER num_ctx 2048

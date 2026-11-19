@@ -9,6 +9,7 @@
     "lint": "eslint",
     "pipeline": "tsx scripts/pipeline-cli.ts",
     "seed": "tsx scripts/seed-demo.ts",
+    "sidecar": "node scripts/start-sidecar.mjs",
     "check:validation": "tsx scripts/check-validation.ts",
     "check:external": "node scripts/check-no-external.mjs"
   },
