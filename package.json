@@ -10,13 +10,14 @@
     "pipeline": "tsx scripts/pipeline-cli.ts",
     "seed": "tsx scripts/seed-demo.ts",
     "sidecar": "node scripts/start-sidecar.mjs",
+    "model:fast": "node scripts/create-fast-model.mjs",
     "check:validation": "tsx scripts/check-validation.ts",
     "check:external": "node scripts/check-no-external.mjs"
   },
   "dependencies": {
     "better-sqlite3": "^13.0.3",
     "framer-motion": "^14.7.1",
-    "next": "16.4.3",
+    "next": "^16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "zod": "^4.6.7"
@@ -28,7 +29,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"

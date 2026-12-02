@@ -25,9 +25,13 @@ export async function POST(request: Request) {
   }
 
   const id = randomUUID();
-  const relative = path.join("audio", `${id}${ext}`);
+  const filename = `${id}${ext}`;
+  const relative = path.join("audio", filename);
   fs.mkdirSync(AUDIO_DIR, { recursive: true });
-  fs.writeFileSync(path.join(AUDIO_DIR, `${id}${ext}`), Buffer.from(await file.arrayBuffer()));
+  fs.writeFileSync(
+    path.join(process.cwd(), "data", "audio", filename),
+    Buffer.from(await file.arrayBuffer()),
+  );
   db.prepare("INSERT INTO memories (id, person_id, audio_path) VALUES (?, ?, ?)").run(
     id,
     personId,

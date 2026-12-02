@@ -69,8 +69,12 @@ export function Recorder({
     for (;;) {
       await new Promise((r) => setTimeout(r, 1500));
       const detail = (await (await fetch(`/api/memories/${id}`)).json()) as MemoryDetail;
-      if (detail.status === "ready" || detail.status === "failed") {
-        if (detail.status === "failed") setError(detail.error ?? "Processing failed.");
+      if (detail.status === "failed") {
+        setStage(null);
+        setError(detail.error ?? "Processing failed.");
+        return;
+      }
+      if (detail.status === "ready") {
         setStage(STAGES.ready);
         onDone();
         return;
@@ -91,6 +95,7 @@ export function Recorder({
         <label className="mt-4 flex items-start gap-2 text-sm">
           <input
             type="checkbox"
+            name="consent"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
             className="mt-1"
@@ -126,6 +131,7 @@ export function Recorder({
               Upload audio
               <input
                 type="file"
+                name="audio"
                 accept="audio/*"
                 className="sr-only"
                 disabled={!consent}

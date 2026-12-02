@@ -12,7 +12,11 @@ Built for the [HF26 DEV Challenge](https://dev.to/challenges/hf26).
 - Code started: October 29, 2026
 - Challenge window: October 26-31, 2026
 
-Any commit made after the challenge deadline is listed here.
+Any commit made after the challenge deadline is listed here:
+
+- `c900dc7` — Add demo seed script, optimize Ollama CPU inference, and pin `faster-whisper` dependencies (`av<14`).
+- `386f682` — Add sidecar launcher script and suppress root hydration warnings from browser extensions.
+- Post-challenge finalization — Upgrade Next.js to `16.4.6` (security patch), enable `use_mmap` and disable reasoning overhead (`think: false`) for ~60s CPU keepsake synthesis, replace `fetch` with `node:http` for long cold loads, and add `npm run model:fast`.
 
 ## How it works
 
@@ -53,6 +57,16 @@ pip install -r sidecar/requirements.txt
 
 Copy `.env.example` to `.env.local`. `OLLAMA_MODEL` selects the Gemma tag, so a different model can be swapped in without code changes.
 
+### Low-memory and CPU-only machines
+
+`gemma4:e2b` ships with a vision and audio projector that OfrendaAI does not use. On a machine without a GPU, loading it can take longer than Ollama's default load timeout. Build a text-only variant from the same download:
+
+```bash
+npm run model:fast        # creates "gemma:fast" from the gemma4:e2b weights
+```
+
+`.env.example` already points `OLLAMA_MODEL` at `gemma:fast`. To use the full model instead, set `OLLAMA_MODEL=gemma4:e2b`. Expect the keepsake step to take around a minute on a 4-core CPU laptop; the app processes it in the background and shows progress.
+
 The first transcription downloads the Whisper model (`base` by default, set with `WHISPER_MODEL`). Run one transcription while online so the model is cached before you go offline.
 
 ## Run
@@ -61,11 +75,11 @@ Start each in its own terminal:
 
 ```bash
 ollama serve                                                    # skip if Ollama is already running
-uvicorn sidecar.main:app --host 127.0.0.1 --port 8765
+npm run sidecar                                                 # Whisper sidecar on 127.0.0.1:8765
 npm run dev
 ```
 
-Open http://127.0.0.1:3000.
+Open http://127.0.0.1:3000. To preload sample ancestors and a ready keepsake from `demo/altar.json`, run `npm run seed`.
 
 ### Command line pipeline
 

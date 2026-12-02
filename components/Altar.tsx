@@ -60,8 +60,16 @@ export function Altar() {
   }, []);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    let cancelled = false;
+    void fetch("/api/people")
+      .then((res) => res.json() as Promise<AltarData>)
+      .then((next) => {
+        if (!cancelled) setData(next);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   async function addPerson(e: React.FormEvent) {
     e.preventDefault();
@@ -195,18 +203,21 @@ export function Altar() {
         <div role="dialog" aria-label="Add a person" className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-4">
           <form onSubmit={addPerson} className="w-full max-w-md space-y-3 rounded-lg border border-candle/30 bg-night-deep p-6">
             <h2 className="text-xl">Add a person</h2>
-            {[
-              ["Name", name, setName, true],
-              ["Relation (for example, grandmother)", relation, setRelation, false],
-              ["Years (for example, 1938–2020)", years, setYears, false],
-              ["Offerings, separated by commas", offeringText, setOfferingText, false],
-            ].map(([label, value, set, required]) => (
-              <label key={label as string} className="block text-sm">
-                {label as string}
+            {(
+              [
+                ["name", "Name", name, setName, true],
+                ["relation", "Relation (for example, grandmother)", relation, setRelation, false],
+                ["years", "Years (for example, 1938–2020)", years, setYears, false],
+                ["offerings", "Offerings, separated by commas", offeringText, setOfferingText, false],
+              ] as const
+            ).map(([field, label, value, set, required]) => (
+              <label key={field} className="block text-sm">
+                {label}
                 <input
-                  value={value as string}
-                  onChange={(e) => (set as (v: string) => void)(e.target.value)}
-                  required={required as boolean}
+                  name={field}
+                  value={value}
+                  onChange={(e) => set(e.target.value)}
+                  required={required}
                   className="mt-1 w-full rounded border border-candle/30 bg-night px-3 py-2"
                 />
               </label>

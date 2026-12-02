@@ -1,28 +1,16 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
 const COUNT = 14;
 
+const PETALS = Array.from({ length: COUNT }, (_, i) => ({
+  left: ((i * 100) / COUNT + ((i * 7) % 5) * 0.8).toFixed(2),
+  duration: (14 + ((i * 11) % 13)).toFixed(1),
+  delay: (-((i * 17) % 20)).toFixed(1),
+  scale: (0.7 + ((i * 5) % 9) * 0.1).toFixed(2),
+}));
+
 export function Marigolds() {
-  const [petals, setPetals] = useState<
-    { left: number; duration: number; delay: number; scale: number }[]
-  >([]);
-
-  useEffect(() => {
-    setPetals(
-      Array.from({ length: COUNT }, (_, i) => ({
-        left: (i * 100) / COUNT + Math.random() * 4,
-        duration: 14 + Math.random() * 12,
-        delay: -Math.random() * 20,
-        scale: 0.7 + Math.random() * 0.8,
-      })),
-    );
-  }, []);
-
   return (
     <div aria-hidden="true">
-      {petals.map((p, i) => (
+      {PETALS.map((p, i) => (
         <span
           key={i}
           className="petal"
